@@ -1,5 +1,5 @@
 # langgraph-ollama-colab.
-Agente Inteligente de Cibersegurança com LangGraph
+Agente Inteligente de Cibersegurança em desenvolvimento com LangGraph
 - Memória e estado.
 - Nós especializados em análise.
 - Identificação de vulnerabilidades.
