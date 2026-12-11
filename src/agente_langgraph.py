@@ -9,8 +9,19 @@ class Estado(TypedDict):
     resposta: str
 
 
+def validar_resposta(estado: Estado):
+    """Garante uma mensagem clara quando o modelo não retorna resposta."""
+    resposta = (estado.get("resposta") or "").strip()
+    if not resposta:
+        return {
+            "resposta": "O modelo não retornou resposta. "
+            "Verifique se o Ollama está rodando e tente de novo."
+        }
+    return {"resposta": resposta}
+
+
 def criar_agente(modelo: str = "gpt-oss:20b"):
-    """Cria um grafo mínimo que envia a pergunta ao Ollama."""
+    """Cria um grafo mínimo que envia a pergunta ao Ollama e valida a resposta."""
     llm = ChatOllama(
         model=modelo,
         base_url="http://127.0.0.1:11434",
@@ -18,22 +29,30 @@ def criar_agente(modelo: str = "gpt-oss:20b"):
     )
 
     def consultar_modelo(estado: Estado):
-        resultado = llm.invoke(estado["pergunta"])
-        return {"resposta": resultado.content}
+        if not (estado.get("pergunta") or "").strip():
+            return {
+                "resposta": "Pergunta vazia: digite uma pergunta "
+                "para o agente responder."
+            }
+        try:
+            resultado = llm.invoke(estado["pergunta"])
+            return {"resposta": resultado.content}
+        except Exception:
+            return {"resposta": ""}
 
     grafo = StateGraph(Estado)
     grafo.add_node("consultar_modelo", consultar_modelo)
+    grafo.add_node("validar_resposta", validar_resposta)
     grafo.add_edge(START, "consultar_modelo")
-    grafo.add_edge("consultar_modelo", END)
+    grafo.add_edge("consultar_modelo", "validar_resposta")
+    grafo.add_edge("validar_resposta", END)
     return grafo.compile()
 
 
 if __name__ == "__main__":
-    agente = criar_agente()
-    saida = agente.invoke(
-        {
-            "pergunta": "Explique o que é SQL Injection.",
-            "resposta": "",
-        }
-    )
+    # No Colab gratuito (T4, 12 GB de RAM) o gpt-oss:20b não cabe
+    # (~16 GB); o qwen2.5:7b foi o modelo provado em 11/12/2026.
+    agente = criar_agente(modelo="qwen2.5:7b")
+    pergunta = input("Pergunta: ").strip()
+    saida = agente.invoke({"pergunta": pergunta, "resposta": ""})
     print(saida["resposta"])
