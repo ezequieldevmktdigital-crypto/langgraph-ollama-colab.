@@ -1,6 +1,6 @@
 # LangGraph + Ollama no Google Colab
 
-Projeto didático para preparar um ambiente no Google Colab, instalar e iniciar o Ollama, baixar o modelo `gpt-oss:20b` e criar um primeiro fluxo com LangGraph.
+Projeto didático para preparar um ambiente no Google Colab, instalar e iniciar o Ollama, baixar e executar os ambientes e criar um primeiro fluxo com LangGraph.
 
 > **Importante:** o notebook documenta o procedimento e inclui verificações. A execução depende dos recursos disponibilizados pela sessão do Google Colab. Os modelos pode não caber na RAM/VRAM disponível; nesse caso, use uma sessão com mais memória ou adapte para um modelo menor compatível com Ollama.
 
