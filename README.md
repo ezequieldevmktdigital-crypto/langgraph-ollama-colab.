@@ -1,8 +1,8 @@
-# LangGraph + Ollama + GPT-OSS 20B no Google Colab
+# LangGraph + Ollama no Google Colab
 
 Projeto didático para preparar um ambiente no Google Colab, instalar e iniciar o Ollama, baixar o modelo `gpt-oss:20b` e criar um primeiro fluxo com LangGraph.
 
-> **Importante:** o notebook documenta o procedimento e inclui verificações. A execução depende dos recursos disponibilizados pela sessão do Google Colab. O modelo `gpt-oss:20b` pode não caber na RAM/VRAM disponível; nesse caso, use uma sessão com mais memória ou adapte para um modelo menor compatível com Ollama.
+> **Importante:** o notebook documenta o procedimento e inclui verificações. A execução depende dos recursos disponibilizados pela sessão do Google Colab. Os modelos pode não caber na RAM/VRAM disponível; nesse caso, use uma sessão com mais memória ou adapte para um modelo menor compatível com Ollama.
 
 ## Estrutura
 
@@ -15,7 +15,7 @@ langgraph-ollama-colab/
 │   ├── guia-passo-a-passo.md
 │   └── solucoes-de-problemas.md
 ├── notebooks/
-│   └── langgraph_ollama_gpt_oss_colab.ipynb
+│   └── langgraph_ollama_colab.ipynb
 └── src/
     └── agente_langgraph.py
 ```
@@ -24,16 +24,15 @@ langgraph-ollama-colab/
 
 1. Baixe e extraia este ZIP.
 2. Abra o [Google Colab](https://colab.research.google.com/).
-3. Envie `notebooks/langgraph_ollama_gpt_oss_colab.ipynb` para o Colab.
+3. Envie `notebooks/langgraph_ollama_colab.ipynb` para o Colab.
 4. Execute as células na ordem, sem pular as verificações.
 5. Se o Colab reiniciar ou desconectar, repita a preparação do ambiente: os processos e arquivos temporários da sessão podem ser perdidos.
-6. Para publicar no GitHub, crie um repositório e envie os arquivos desta pasta.
 
 ## Recursos utilizados
 
 - Python no Google Colab
 - Ollama como servidor local de modelos
-- `gpt-oss:20b` como modelo de linguagem via Ollama
+- `qwen2.5:7b` como modelo de linguagem via Ollama
 - LangChain Ollama (`langchain-ollama`)
 - LangGraph (`langgraph`)
 
