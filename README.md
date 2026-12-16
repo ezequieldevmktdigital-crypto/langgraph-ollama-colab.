@@ -1,4 +1,4 @@
-# LangGraph + Ollama no Google Colab
+# LangGraph + Ollama + Google Colab
 
 Projeto didático para preparar um ambiente no Google Colab, instalar e iniciar o Ollama, baixar e executar os ambientes e criar um primeiro fluxo com LangGraph.
 
