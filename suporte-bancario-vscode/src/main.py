@@ -29,13 +29,13 @@ def carregar_env(caminho: str = ".env") -> None:
 
 
 async def conversar(cliente_id: int, pergunta: str) -> str:
+    carregar_env()
     modelo = OllamaModel(
         os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"),
         provider=OllamaProvider(
             base_url=os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434/v1")
         ),
     )
-    carregar_env()
     database_url = os.environ.get("DATABASE_URL")
     if database_url:
         from src.database_pg import criar_conexao_postgres
