@@ -15,6 +15,19 @@ from src.database import criar_banco
 from src.dependencies import SupportDependencies
 
 
+def carregar_env(caminho: str = ".env") -> None:
+    """Lê o .env local (se existir) sem sobrescrever o ambiente."""
+    try:
+        with open(caminho, encoding="utf-8-sig") as arquivo:
+            for linha in arquivo:
+                linha = linha.strip()
+                if linha and not linha.startswith("#") and "=" in linha:
+                    chave, valor = linha.split("=", 1)
+                    os.environ.setdefault(chave.strip(), valor.strip())
+    except FileNotFoundError:
+        pass
+
+
 async def conversar(cliente_id: int, pergunta: str) -> str:
     modelo = OllamaModel(
         os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"),
@@ -22,7 +35,14 @@ async def conversar(cliente_id: int, pergunta: str) -> str:
             base_url=os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434/v1")
         ),
     )
-    conn = criar_banco(os.environ.get("BANCO_PATH", "suporte_bancario.db"))
+    carregar_env()
+    database_url = os.environ.get("DATABASE_URL")
+    if database_url:
+        from src.database_pg import criar_conexao_postgres
+
+        conn = criar_conexao_postgres(database_url, cliente_id)
+    else:
+        conn = criar_banco(os.environ.get("BANCO_PATH", "suporte_bancario.db"))
     agente = criar_agente(modelo)
     deps = SupportDependencies(cliente_id=cliente_id, conn=conn)
     resultado = await agente.run(pergunta, deps=deps)
